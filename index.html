@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title<خانە قاوە | Xana Qawa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Kufi+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5efe6;
+    --gold: #c8922a;
+    --gold-light: #e8b84b;
+    --text-light: #9a7a4a;
+    --border: rgba(200,146,42,0.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background-image: url('https://images.unsplash.com/photo-1579673516410-a43058b8d0b5?q=80&w=2000');
+    background-attachment: fixed;
+    color:var(--cream);
+    font-family:'Noto Kufi Arabic',serif;
+    overflow-x:hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height:100vh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    position:relative; overflow:hidden;
+    padding:4rem 2rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #3d2000 0%, #1a0f00 55%, #0a0500 100%);
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 15% 85%, rgba(200,146,42,0.07) 0%, transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(200,146,42,0.05) 0%, transparent 45%);
+    pointer-events:none;
+  }
+  .ornament { color:var(--gold); font-size:1.4rem; letter-spacing:1rem; opacity:0.65; margin-bottom:2rem; animation:fadeDown 1.2s ease both; }
+  .hero-ku { font-size:clamp(3.8rem,11vw,7.5rem); font-weight:700; color:var(--cream); line-height:1.05; animation:fadeDown 1s ease 0.2s both; text-shadow:0 4px 40px rgba(200,146,42,0.15); }
+  .hero-en { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,4vw,2.6rem); color:var(--gold); font-weight:400; letter-spacing:0.35em; text-transform:uppercase; margin-top:0.6rem; animation:fadeDown 1s ease 0.4s both; }
+  .hero-rule { width:140px; height:1px; background:linear-gradient(to right,transparent,var(--gold),transparent); margin:2rem auto; animation:scaleIn 1.2s ease 0.55s both; }
+  .hero-tagline { font-size:clamp(0.88rem,2.2vw,1.1rem); color:var(--text-light); font-weight:300; letter-spacing:0.07em; animation:fadeDown 1s ease 0.7s both; }
+
+  /* SECTION */
+  .section { max-width:1240px; margin:0 auto; padding:5.5rem 2rem 4rem; }
+  .sec-wrap-hot  { background:linear-gradient(180deg,#0a0500 0%,#120900 100%); }
+  .sec-wrap-cold { background:linear-gradient(180deg,#120900 0%,#0e0700 100%); }
+  .sec-wrap-mock { background:linear-gradient(180deg,#0e0700 0%,#090400 100%); }
+
+  .sec-head { text-align:center; margin-bottom:3.5rem; }
+  .sec-en { font-family:'Playfair Display',serif; font-size:0.82rem; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold); opacity:0.85; margin-bottom:0.7rem; }
+  .sec-ku { font-size:clamp(1.9rem,5vw,3rem); font-weight:700; color:var(--cream); }
+  .sec-line { width:55px; height:2px; background:var(--gold); margin:1rem auto 0; border-radius:2px; }
+
+  /* GRID */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:1.4rem; }
+
+  /* CARD */
+  .card {
+    background:linear-gradient(160deg,rgba(55,30,5,0.75),rgba(20,10,0,0.92));
+    border:1px solid var(--border);
+    border-radius:14px; overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .card:hover {
+    transform:translateY(-7px);
+    box-shadow:0 22px 55px rgba(0,0,0,0.55), 0 0 0 1px rgba(200,146,42,0.45);
+    border-color:rgba(200,146,42,0.5);
+  }
+  .img-wrap { overflow:hidden; position:relative; aspect-ratio:4/3; }
+  .img-wrap::after {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(to top,rgba(15,8,0,0.65) 0%,transparent 55%);
+    pointer-events:none;
+  }
+  .card img {
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:brightness(0.85) saturate(1.15);
+    transition:filter .4s ease, transform .4s ease;
+  }
+  .card:hover img { filter:brightness(1) saturate(1.25); transform:scale(1.06); }
+
+  .card-body { padding:.95rem 1.1rem 1.1rem; }
+  .name-ku { font-size:1rem; font-weight:600; color:var(--cream); margin-bottom:.18rem; line-height:1.4; }
+  .name-en { font-family:'Playfair Display',serif; font-size:.75rem; color:var(--text-light); letter-spacing:.05em; font-style:italic; margin-bottom:.75rem; }
+  .card-foot { display:flex; align-items:center; justify-content:space-between; }
+  .price { font-size:.97rem; font-weight:700; color:var(--gold-light); }
+  .badge { font-size:.62rem; background:rgba(200,146,42,.15); border:1px solid rgba(200,146,42,.38); color:var(--gold); padding:.13rem .5rem; border-radius:20px; }
+
+  /* FOOTER */
+  footer { text-align:center; padding:4rem 2rem 3rem; border-top:1px solid var(--border); background:#060300; }
+  .ft-orn { font-size:1.6rem; color:var(--gold); opacity:.45; letter-spacing:.8rem; margin-bottom:1.2rem; }
+  .ft-ku { font-size:.97rem; color:var(--text-light); margin-bottom:.35rem; font-weight:300; }
+  .ft-en { font-family:'Playfair Display',serif; font-size:.82rem; color:rgba(154,122,74,.5); letter-spacing:.12em; font-style:italic; margin-bottom:1.4rem; }
+  .ft-year { font-size:.72rem; color:rgba(154,122,74,.35); letter-spacing:.22em; }
+
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:none} }
+  @keyframes scaleIn { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+
+  @media(max-width:600px){ .grid{grid-template-columns:repeat(2,1fr);gap:1rem} .section{padding:3.5rem 1rem} }
+  @media(max-width:360px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="ornament">✦ ✦ ✦</div>
+  <h1 class="hero-ku">خانە قاوە</h1>
+  <p class="hero-en">Xana Qawa</p>
+  <div class="hero-rule"></div>
+  <p class="hero-tagline">چێژی ڕەسەنایەتی لە هەر قومێکی قاوەماندا</p>
+</header>
+
+<!-- HOT DRINKS -->
+<div class="sec-wrap-hot">
+<div class="section">
+  <div class="sec-head">
+    <p class="sec-en">Hot Drinks</p>
+    <h2 class="sec-ku">خواردنەوە گەرمەکان</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=500&q=80" alt="Espresso" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">سینگڵ ئێسپرێسۆ</div><div class="name-en">Espresso</div>
+        <div class="card-foot"><span class="price">٣,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1596952954288-16862d37405b?w=500&q=80" alt="Double Espresso" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">دەبڵ ئێسپرێسۆ</div><div class="name-en">Double Espresso</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=500&q=80" alt="Latte" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">کۆفی لاتێ</div><div class="name-en">Coffee Latte</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80" alt="Cappuccino" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">کاپوچینۆ</div><div class="name-en">Cappuccino</div>
+        <div class="card-foot"><span class="price">٥,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=500&q=80" alt="Hot Chocolate" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">شیکۆلاتەی گەرم</div><div class="name-en">Hot Chocolate</div>
+        <div class="card-foot"><span class="price">٣,٥٠٠ دینار</span><span class="badge">تایبەت</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=500&q=80" alt="Kurdish Qazwan" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">قاوەی قەزوانی کوردی</div><div class="name-en">Kurdish Qazwan coffe</div>
+        <div class="card-foot"><span class="price">٣,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&q=80" alt="Nescafe" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">نێسکافێ</div><div class="name-en">Nescafe</div>
+        <div class="card-foot"><span class="price">٣,٥٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Mocha" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">مۆکا</div><div class="name-en">Mocha</div>
+        <div class="card-foot"><span class="price">٥,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=500&q=80" alt="Macchiato" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">ماکیاتۆ</div><div class="name-en">Macchiato</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Pistachio Coffee" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">قاوەی فستق</div><div class="name-en">Pistachio Coffee</div>
+        <div class="card-foot"><span class="price">٣,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=500&q=80" alt="Flat White" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">فلات وایت</div><div class="name-en">Flat White</div>
+        <div class="card-foot"><span class="price">٣,٥٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Cortado" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">کۆرتادۆ</div><div class="name-en">Cortado Coffee</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1572286258217-215cf8e4320b?w=500&q=80" alt="Lungo" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">لونگۆ</div><div class="name-en">Lungo Coffee</div>
+        <div class="card-foot"><span class="price">٣,٥٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1551030173-122aabc4489c?w=500&q=80" alt="Americano" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">ئەمێریکانۆ</div><div class="name-en">Americano</div>
+        <div class="card-foot"><span class="price">٥,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- COLD DRINKS -->
+<div class="sec-wrap-cold">
+<div class="section">
+  <div class="sec-head">
+    <p class="sec-en">Cold Drinks</p>
+    <h2 class="sec-ku">خواردنەوە ساردەکان</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1517959105821-eaf2591984ca?w=500&q=80" alt="Ice Americano" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">ئایس ئەمێریکانۆ</div><div class="name-en">Ice Americano</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?w=500&q=80" alt="Ice Chocolate" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">ئایس شیکۆلات</div><div class="name-en">Ice Chocolate</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&q=80" alt="Ice Latte Caramel" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">ئایس لاتێ کارامێل</div><div class="name-en">Ice Latte Caramel</div>
+        <div class="card-foot"><span class="price">٥,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&q=80" alt="Ice Latte Vanilla" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">ئایس لاتێ ڤانیلا</div><div class="name-en">Ice Latte Vanilla</div>
+        <div class="card-foot"><span class="price">٥,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Ice Frappuccino" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">ئایس فراپوچینۆ</div><div class="name-en">Ice Frappuccino</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=500&q=80" alt="Ice Coffee" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">ئایس کۆفی</div><div class="name-en">Ice Coffee</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1508674861872-a51e06c50c9b?w=500&q=80" alt="Ice Mocha" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">ئایس مۆکا</div><div class="name-en">Ice Mocha</div>
+        <div class="card-foot"><span class="price">٥,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- MOCKTAILS -->
+<div class="sec-wrap-mock">
+<div class="section">
+  <div class="sec-head">
+    <p class="sec-en">Mocktails &amp; Shake</p>
+    <h2 class="sec-ku">مۆکتێل &amp;شەیک</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1587888637140-849db0cf0a0e?w=500&q=80" alt="Blueberry Mocktail" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">مۆکتێلی بلوبێری</div><div class="name-en">Blueberry Mocktail</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1570196922327-8f2dded81b54?w=500&q=80" alt="Strawberry Mocktail" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">مۆکتێلی فراولە</div><div class="name-en">Strawberry Mocktail</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=500&q=80" alt="Blue Curacao" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">بلو کوراساو</div><div class="name-en">Blue Curacao</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=500&q=80" alt="Mango Mocktail" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">مۆکتێلی مانگۆ</div><div class="name-en">Mango Mocktail</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500&q=80" alt="Lemon Mint" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">لیمۆ نەعناع</div><div class="name-en">Lemon Mint</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=500&q=80" alt="Energy Mix" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">میکسی ئینێرجی</div><div class="name-en">Energy Drink Mix</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1560180474-e8563fd75bab?w=500&q=80" alt="Peach Mocktail" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">مۆکتێلی خۆخ</div><div class="name-en">Peach Mocktail</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&q=80" alt="Vanilla Shake" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">شەیکی ڤانیلا</div><div class="name-en">Vanilla Shake</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=80" alt="Chocolate Shake" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">شەیکی شیکۆلات</div><div class="name-en">Chocolate Shake</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1555254054-f4be3d9a1bc3?w=500&q=80" alt="Coconut Mocktail" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">مۆکتێلی گوێز هیندی</div><div class="name-en">Coconut Mocktail</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1561043433-aaf687c4cf04?w=500&q=80" alt="Caramel Mocktail" loading="lazy"></div>
+      <div class="card-body">
+        <div class="name-ku">مۆکتێلی کارامێل</div><div class="name-en">Caramel Mocktail</div>
+        <div class="card-foot"><span class="price">٤,٠٠٠ دینار</span></div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-orn">✦</div>
+  <p class="ft-ku">خانە قاوا؛ ئەو شوێنەی مێژوو و مۆدێرنێتە تێیدا یەکدەگرنەوە</p>
+  <p class="ft-en">Where History and Modernity Unite</p>
+  <p class="ft-year">دامەزراوە لە ٢٠٢٥ · EST. 2025</p>
+</footer>
+
+</body>
+</html>
